@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+        <h1 class="fw-bold text-primary d-flex align-items-center gap-2">
+            <i class="bi bi-people-fill"></i>
+            Panel de Administración
+        </h1>
+        <p class="text-muted">
+            Administración de registros de personas
+        </p>
+    </div>
+
+    <a href="{{ url_for('crear') }}" class="btn btn-primary btn-lg shadow">
+        ➕ Nuevo Registro
+    </a>
+
+</div>
+
+<div class="card border-0 shadow-lg rounded-4">
+
+    <div class="card-body p-4">
+
+        <div class="table-responsive">
+        <table class="table table-hover align-middle">
+
+            <thead class="table-dark">
+                <tr>
+                    <th><i class="bi bi-hash"></i> ID</th>
+                    <th><i class="bi bi-person-fill"></i> Nombre</th>
+                    <th><i class="bi bi-envelope-fill"></i> Correo</th>
+                    <th class="text-center"><i class="bi bi-gear-fill"></i> Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+
+                {% for persona in personas %}
+                <tr>
+
+                    <td>{{ persona.id }}</td>
+                    <td>{{ persona.nombre }}</td>
+                    <td>{{ persona.correo }}</td>
+
+                    <td class="text-center">
+
+                        <a href="{{ url_for('editar', id=persona.id) }}"
+                           class="btn btn-warning btn-sm me-2">
+                           ✏️ Editar
+                        </a>
+
+                        <a href="{{ url_for('eliminar', id=persona.id) }}"
+                           class="btn btn-danger btn-sm"
+                           onclick="return confirm('¿Desea eliminar este registro?')">
+                           🗑️ Eliminar
+                        </a>
+
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
